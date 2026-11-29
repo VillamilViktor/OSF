@@ -1,7 +1,4 @@
-package cscan.algorithm;
-
 //Kyla Marie C. Magisa
-
 
 import java.util.ArrayList;
 import java.util.Collections;
