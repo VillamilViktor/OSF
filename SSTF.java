@@ -1,10 +1,7 @@
 /**
  * SSTF.java
  * Owner: Rohan Viktor B. Villamil
- *
  * Shortest Seek Time First (SSTF) disk scheduling.
- * Rules: ties go to the lower cylinder, duplicates are served one after another.
- * Logic only. No user interface code here.
  */
 public class SSTF {
 
