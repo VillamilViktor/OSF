@@ -116,7 +116,7 @@ public class CScan_Algo {
         order = toArray(seekSequence);
         movement = toArray(stepMovements);
         total = totalMovement;
-        average = (double) totalMovement / stepMovements.size();
+        average = (double) totalMovement / requests.length;
     }
 
     private static int[] toArray(List<Integer> list) {
