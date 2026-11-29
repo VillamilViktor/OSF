@@ -28,7 +28,7 @@ public class CScanPanel extends JPanel {
 
     private final JTextField queueField = new JTextField(35);
     private final JTextField headField = new JTextField(6);
-    private final JTextField diskField = new JTextField(6);
+    private final JTextField diskField = new JTextField(String.valueOf(DEFAULT_DISK_SIZE), 6);
     private final JRadioButton upButton = new JRadioButton("Toward higher cylinders", true);
     private final JRadioButton downButton = new JRadioButton("Toward lower cylinders");
 
@@ -111,13 +111,11 @@ public class CScanPanel extends JPanel {
         return panel;
     }
 
+    // ---------- Button actions ----------
 
     private void runCScan() {
         try {
-            String diskText = diskField.getText().trim();
-            int diskSize = diskText.isEmpty()
-                    ? DEFAULT_DISK_SIZE
-                    : parseWholeNumber(diskText, "Disk size");
+            int diskSize = parseWholeNumber(diskField.getText(), "Disk size");
             if (diskSize < 1 || diskSize > MAX_DISK_SIZE) {
                 throw new IllegalArgumentException(
                         "Disk size must be between 1 and " + MAX_DISK_SIZE + ".");
@@ -133,7 +131,7 @@ public class CScanPanel extends JPanel {
 
             CScan_Algo cscan = new CScan_Algo();
             cscan.run(requests, head, diskSize, direction);
-            showResult(cscan, diskSize);
+            showResult(cscan, requests.length, diskSize);
         } catch (IllegalArgumentException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(),
                     "Input Error", JOptionPane.ERROR_MESSAGE);
@@ -152,7 +150,7 @@ public class CScanPanel extends JPanel {
     private void reset() {
         queueField.setText("");
         headField.setText("");
-        diskField.setText("");
+        diskField.setText(String.valueOf(DEFAULT_DISK_SIZE));
         upButton.setSelected(true);
         clearOutput();
     }
@@ -162,6 +160,7 @@ public class CScanPanel extends JPanel {
         summaryArea.setText("");
         graph.setPath(null, 0, -1);
     }
+
 
     private int parseWholeNumber(String text, String label) {
         String value = text.trim();
@@ -198,7 +197,7 @@ public class CScanPanel extends JPanel {
 
         for (String token : tokens) {
             if (token.isEmpty()) {
-                continue;
+                continue; // ignore a leading comma
             }
             if (count == MAX_REQUESTS) {
                 throw new IllegalArgumentException("Too many requests. The maximum is " + MAX_REQUESTS + ".");
@@ -213,8 +212,13 @@ public class CScanPanel extends JPanel {
             throw new IllegalArgumentException("Request queue is empty. Enter at least one cylinder number.");
         }
 
+        int[] result = new int[count];
+        System.arraycopy(requests, 0, result, 0, count);
+        return result;
+    }
 
-    private void showResult(CScan_Algo result, int diskSize) {
+
+    private void showResult(CScan_Algo result, int requestCount, int diskSize) {
         tableModel.setRowCount(0);
 
         int[] path = new int[result.order.length + 1];
@@ -232,27 +236,14 @@ public class CScanPanel extends JPanel {
 
         summaryArea.setText("Seek sequence: " + sequence
                 + "\nTotal head movement: " + result.total
-                + "\nAverage seek distance: " + result.total + " / " + result.order.length
+                + "\nAverage seek distance: " + result.total + " / " + requestCount
                 + " = " + String.format("%.2f", result.average));
         summaryArea.setCaretPosition(0);
 
         graph.setPath(path, diskSize, result.jumpStep);
     }
 
-    private int findJumpIndex(int[] path, int diskSize, CScan.Direction direction) {
-        boolean movingUp = (direction == CScan.Direction.UP);
-        int sweepEnd = movingUp ? diskSize - 1 : 0;
-        int wrapTarget = movingUp ? 0 : diskSize - 1;
-
-        for (int i = 0; i < path.length - 1; i++) {
-            if (path[i] == sweepEnd && path[i + 1] == wrapTarget) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-
+    
     private static class PathGraph extends JPanel {
         private static final int MARGIN = 30;
         private int[] path;
@@ -289,7 +280,7 @@ public class CScanPanel extends JPanel {
             int[] ys = new int[path.length];
             for (int i = 0; i < path.length; i++) {
                 xs[i] = MARGIN + path[i] * width / maxCylinder;
-                ys[i] = MARGIN + i * height / (path.length - 1);
+                ys[i] = MARGIN + i * height / Math.max(1, path.length - 1);
             }
 
             BasicStroke solid = new BasicStroke(2f);
@@ -306,7 +297,6 @@ public class CScanPanel extends JPanel {
                 g2.drawLine(xs[i], ys[i], xs[i + 1], ys[i + 1]);
             }
 
-            // Dots and cylinder numbers
             g2.setStroke(new BasicStroke(1f));
             for (int i = 0; i < path.length; i++) {
                 g2.setColor(i == 0 ? Color.RED : Color.BLUE);
