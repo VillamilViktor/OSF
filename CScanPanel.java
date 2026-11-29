@@ -22,13 +22,12 @@ import javax.swing.table.DefaultTableModel;
 
 public class CScanPanel extends JPanel {
 
-    private static final int DEFAULT_DISK_SIZE = 200;
     private static final int MAX_DISK_SIZE = 100000;
     private static final int MAX_REQUESTS = 100;
 
     private final JTextField queueField = new JTextField(35);
     private final JTextField headField = new JTextField(6);
-    private final JTextField diskField = new JTextField(String.valueOf(DEFAULT_DISK_SIZE), 6);
+    private final JTextField diskField = new JTextField(6);
     private final JRadioButton upButton = new JRadioButton("Toward higher cylinders", true);
     private final JRadioButton downButton = new JRadioButton("Toward lower cylinders");
 
@@ -54,14 +53,13 @@ public class CScanPanel extends JPanel {
         add(buildOutputPanel(), BorderLayout.CENTER);
     }
 
-
     private JPanel buildInputPanel() {
         JPanel panel = new JPanel(new GridLayout(0, 1, 5, 5));
         panel.setBorder(BorderFactory.createTitledBorder("C-SCAN Disk Scheduling - Input"));
 
-        JPanel row1 = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        row1.add(new JLabel("Request queue (separate with commas or spaces):"));
-        row1.add(queueField);
+        JPanel row1 = new JPanel(new BorderLayout(5, 0));
+        row1.add(new JLabel("Request queue (separate with commas or spaces):"), BorderLayout.WEST);
+        row1.add(queueField, BorderLayout.CENTER);
 
         JPanel row2 = new JPanel(new FlowLayout(FlowLayout.LEFT));
         row2.add(new JLabel("Initial head position:"));
@@ -111,8 +109,6 @@ public class CScanPanel extends JPanel {
         return panel;
     }
 
-    // ---------- Button actions ----------
-
     private void runCScan() {
         try {
             int diskSize = parseWholeNumber(diskField.getText(), "Disk size");
@@ -150,7 +146,7 @@ public class CScanPanel extends JPanel {
     private void reset() {
         queueField.setText("");
         headField.setText("");
-        diskField.setText(String.valueOf(DEFAULT_DISK_SIZE));
+        diskField.setText("");
         upButton.setSelected(true);
         clearOutput();
     }
@@ -160,7 +156,6 @@ public class CScanPanel extends JPanel {
         summaryArea.setText("");
         graph.setPath(null, 0, -1);
     }
-
 
     private int parseWholeNumber(String text, String label) {
         String value = text.trim();
@@ -217,7 +212,6 @@ public class CScanPanel extends JPanel {
         return result;
     }
 
-
     private void showResult(CScan_Algo result, int requestCount, int diskSize) {
         tableModel.setRowCount(0);
 
@@ -243,7 +237,6 @@ public class CScanPanel extends JPanel {
         graph.setPath(path, diskSize, result.jumpStep);
     }
 
-    
     private static class PathGraph extends JPanel {
         private static final int MARGIN = 30;
         private int[] path;
@@ -275,7 +268,6 @@ public class CScanPanel extends JPanel {
             g2.drawString("0", MARGIN - 3, MARGIN - 10);
             g2.drawString(String.valueOf(diskSize - 1), MARGIN + width - 10, MARGIN - 10);
 
-            // Lines between the points (the return jump is dashed and red)
             int[] xs = new int[path.length];
             int[] ys = new int[path.length];
             for (int i = 0; i < path.length; i++) {
