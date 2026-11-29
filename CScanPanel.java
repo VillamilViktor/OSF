@@ -1,5 +1,4 @@
 //Kyla Marie C. Magisa
-
 import java.awt.BasicStroke;
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -20,7 +19,6 @@ import javax.swing.JTable;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
-
 
 public class CScanPanel extends JPanel {
 
@@ -55,6 +53,7 @@ public class CScanPanel extends JPanel {
         add(buildInputPanel(), BorderLayout.NORTH);
         add(buildOutputPanel(), BorderLayout.CENTER);
     }
+
 
     private JPanel buildInputPanel() {
         JPanel panel = new JPanel(new GridLayout(0, 1, 5, 5));
@@ -111,6 +110,7 @@ public class CScanPanel extends JPanel {
         panel.add(graph);
         return panel;
     }
+
 
     private void runCScan() {
         try {
@@ -213,10 +213,6 @@ public class CScanPanel extends JPanel {
             throw new IllegalArgumentException("Request queue is empty. Enter at least one cylinder number.");
         }
 
-        int[] result = new int[count];
-        System.arraycopy(requests, 0, result, 0, count);
-        return result;
-    }
 
     private void showResult(CScan_Algo result, int diskSize) {
         tableModel.setRowCount(0);
@@ -242,6 +238,20 @@ public class CScanPanel extends JPanel {
 
         graph.setPath(path, diskSize, result.jumpStep);
     }
+
+    private int findJumpIndex(int[] path, int diskSize, CScan.Direction direction) {
+        boolean movingUp = (direction == CScan.Direction.UP);
+        int sweepEnd = movingUp ? diskSize - 1 : 0;
+        int wrapTarget = movingUp ? 0 : diskSize - 1;
+
+        for (int i = 0; i < path.length - 1; i++) {
+            if (path[i] == sweepEnd && path[i + 1] == wrapTarget) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
 
     private static class PathGraph extends JPanel {
         private static final int MARGIN = 30;
@@ -274,6 +284,7 @@ public class CScanPanel extends JPanel {
             g2.drawString("0", MARGIN - 3, MARGIN - 10);
             g2.drawString(String.valueOf(diskSize - 1), MARGIN + width - 10, MARGIN - 10);
 
+            // Lines between the points (the return jump is dashed and red)
             int[] xs = new int[path.length];
             int[] ys = new int[path.length];
             for (int i = 0; i < path.length; i++) {
@@ -295,6 +306,7 @@ public class CScanPanel extends JPanel {
                 g2.drawLine(xs[i], ys[i], xs[i + 1], ys[i + 1]);
             }
 
+            // Dots and cylinder numbers
             g2.setStroke(new BasicStroke(1f));
             for (int i = 0; i < path.length; i++) {
                 g2.setColor(i == 0 ? Color.RED : Color.BLUE);
