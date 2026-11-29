@@ -1,23 +1,23 @@
 /**
  * CPU_Disk_Scheduler.java
- * Main menu that joins the four algorithms into one program.
+ * joins the four algorithms into one program.
  *
  * Algorithm classes:  PriorityNonPreemptiveScheduler, RoundRobinScheduler, SSTF, CScan
  * Screen classes:     PriorityPanel, RoundRobinPanel, SSTFPanel, CScanPanel
  */
-import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.*;
 
 public class CPU_Disk_Scheduler extends JFrame implements ActionListener {
 
-    // Shown on the About screen. Fill these in before submitting.
+    // About info screen
     static final String GROUP_NUMBER = "[Group No.]";
     static final String[] MEMBERS = {
         "Yamada, Hidemi A. - Priority (Non-preemptive)",
         "Dingalan, Joelliane - Round Robin",
-        "[Your Full Name] - Shortest Seek Time First (SSTF)",
+        "Rohan Viktor B. Villamil- Shortest Seek Time First (SSTF)",
         "Magisa, Kyla Marie C. - C-SCAN"
     };
 
@@ -42,7 +42,7 @@ public class CPU_Disk_Scheduler extends JFrame implements ActionListener {
         cardLayout.show(cards, "menu");
     }
 
-    // Every button has an action command: the name of the screen to show (or "exit").
+    // actions command
     public void actionPerformed(ActionEvent e) {
         String command = e.getActionCommand();
         if (command.equals("exit")) {
@@ -52,7 +52,7 @@ public class CPU_Disk_Scheduler extends JFrame implements ActionListener {
         }
     }
 
-    // MAIN MENU
+    // Main Menu
     JPanel buildMenu() {
         JLabel title = new JLabel("CPU and Disk Scheduling Simulator", SwingConstants.CENTER);
         title.setFont(title.getFont().deriveFont(Font.BOLD, 26f));
@@ -100,7 +100,7 @@ public class CPU_Disk_Scheduler extends JFrame implements ActionListener {
         return button;
     }
 
-    // ABOUT SCREEN
+    // About Screen Display
     JPanel buildAbout() {
         String text = "CPU and Disk Scheduling Simulator\n"
                 + "ICS26012 - Operating Systems\n\n"
@@ -120,7 +120,6 @@ public class CPU_Disk_Scheduler extends JFrame implements ActionListener {
         return about;
     }
 
-    // puts a "Back to Main Menu" button above a screen
     JPanel wrapScreen(JPanel content) {
         JButton back = new JButton("< Back to Main Menu");
         back.setActionCommand("menu");
