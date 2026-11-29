@@ -18,10 +18,8 @@ import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
 /**
- * Screen for the SSTF disk scheduling module.
- * Owner: [Your Name]
+ * Owner: Rohan Viktor B. Villamil
  *
- * Opened from the main menu (CPU_Disk_Scheduler).
  */
 public class SSTFPanel extends JPanel {
 
@@ -51,7 +49,7 @@ public class SSTFPanel extends JPanel {
         add(buildOutputPanel(), BorderLayout.CENTER);
     }
 
-    // ---------- Screen layout ----------
+    //Screen layout
 
     private JPanel buildInputPanel() {
         JPanel panel = new JPanel(new GridLayout(0, 1, 5, 5));
@@ -103,7 +101,7 @@ public class SSTFPanel extends JPanel {
         return panel;
     }
 
-    // ---------- Button actions ----------
+    //Buttons
 
     private void runSSTF() {
         try {
@@ -147,7 +145,7 @@ public class SSTFPanel extends JPanel {
         graph.setPath(null, 0);
     }
 
-    // ---------- Input validation (throws a clear message on bad input) ----------
+    //Input validation
 
     private int parseWholeNumber(String text, String label) {
         String value = text.trim();
@@ -204,7 +202,7 @@ public class SSTFPanel extends JPanel {
         return result;
     }
 
-    // ---------- Showing the results ----------
+    // results
 
     private void showResult(SSTF result, int diskSize) {
         tableModel.setRowCount(0);
@@ -231,7 +229,7 @@ public class SSTFPanel extends JPanel {
         graph.setPath(path, diskSize);
     }
 
-    // ---------- Path graph ----------
+    // output
 
     /** Draws the head path: cylinder on the horizontal axis, steps going down. */
     private static class PathGraph extends JPanel {
