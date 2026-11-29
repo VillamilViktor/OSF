@@ -5,7 +5,10 @@ import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
 import java.awt.GridLayout;
+import java.awt.Insets;
 import java.awt.RenderingHints;
 import javax.swing.BorderFactory;
 import javax.swing.ButtonGroup;
@@ -53,13 +56,20 @@ public class CScanPanel extends JPanel {
         add(buildOutputPanel(), BorderLayout.CENTER);
     }
 
+
     private JPanel buildInputPanel() {
         JPanel panel = new JPanel(new GridLayout(0, 1, 5, 5));
         panel.setBorder(BorderFactory.createTitledBorder("C-SCAN Disk Scheduling - Input"));
 
-        JPanel row1 = new JPanel(new BorderLayout(5, 0));
-        row1.add(new JLabel("Request queue (separate with commas or spaces):"), BorderLayout.WEST);
-        row1.add(queueField, BorderLayout.CENTER);
+        JPanel row1 = new JPanel(new GridBagLayout());
+        GridBagConstraints c = new GridBagConstraints();
+        c.gridx = 0;
+        c.insets = new Insets(0, 5, 0, 5);
+        row1.add(new JLabel("Request queue (separate with commas or spaces):"), c);
+        c.gridx = 1;
+        c.weightx = 1;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        row1.add(queueField, c);
 
         JPanel row2 = new JPanel(new FlowLayout(FlowLayout.LEFT));
         row2.add(new JLabel("Initial head position:"));
@@ -156,6 +166,7 @@ public class CScanPanel extends JPanel {
         summaryArea.setText("");
         graph.setPath(null, 0, -1);
     }
+
 
     private int parseWholeNumber(String text, String label) {
         String value = text.trim();
