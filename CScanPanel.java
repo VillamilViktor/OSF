@@ -1,27 +1,8 @@
 //Kyla Marie C. Magisa
-import java.awt.BasicStroke;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.FlowLayout;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.GridLayout;
-import java.awt.Insets;
-import java.awt.RenderingHints;
-import javax.swing.BorderFactory;
-import javax.swing.ButtonGroup;
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JRadioButton;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
-import javax.swing.JTextArea;
-import javax.swing.JTextField;
-import javax.swing.table.DefaultTableModel;
+package cscan.algorithm;
+import java.awt.*;
+import javax.swing.*;
+import javax.swing.table.*;
 
 public class CScanPanel extends JPanel {
 
@@ -55,7 +36,6 @@ public class CScanPanel extends JPanel {
         add(buildInputPanel(), BorderLayout.NORTH);
         add(buildOutputPanel(), BorderLayout.CENTER);
     }
-
 
     private JPanel buildInputPanel() {
         JPanel panel = new JPanel(new GridLayout(0, 1, 5, 5));
@@ -166,7 +146,6 @@ public class CScanPanel extends JPanel {
         summaryArea.setText("");
         graph.setPath(null, 0, -1);
     }
-
 
     private int parseWholeNumber(String text, String label) {
         String value = text.trim();
