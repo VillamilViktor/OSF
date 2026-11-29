@@ -1,6 +1,6 @@
 /**
  * SSTF.java
- * Owner: [Your Name]
+ * Owner: Rohan Viktor B. Villamil
  *
  * Shortest Seek Time First (SSTF) disk scheduling.
  * Rules: ties go to the lower cylinder, duplicates are served one after another.
@@ -8,14 +8,14 @@
  */
 public class SSTF {
 
-    // RESULTS
-    public int startHead;       // initial head position
-    public int[] order;         // cylinders in the order they were served
-    public int[] movement;      // head movement for each step
-    public int total;           // total head movement
-    public double average;      // average seek distance
+    // Algorithm result
+    public int startHead;
+    public int[] order;
+    public int[] movement;
+    public int total;
+    public double average;
 
-    // Runs SSTF.
+    
     public void run(int[] requests, int head) {
 
         int n = requests.length;
@@ -24,13 +24,11 @@ public class SSTF {
         movement = new int[n];
         total = 0;
 
-        // served[i] is true once request i has been served
         boolean[] served = new boolean[n];
         int current = head;
 
         for (int step = 0; step < n; step++) {
 
-            // find the closest request that is not served yet
             int best = -1;
             for (int i = 0; i < n; i++) {
                 if (served[i]) {
@@ -49,7 +47,6 @@ public class SSTF {
                 }
             }
 
-            // move the head to it
             served[best] = true;
             order[step] = requests[best];
             movement[step] = Math.abs(requests[best] - current);
@@ -60,9 +57,3 @@ public class SSTF {
         average = (double) total / n;
     }
 }
-
-//todo:
-//remove sample problem in sstf panel
-//re-upload lianne's new code
-//combine all algos into one
-//make script and video

@@ -1,5 +1,5 @@
 //Kyla Marie C. Magisa
-package cscan.algorithm;
+
 import java.awt.*;
 import javax.swing.*;
 import javax.swing.table.*;
